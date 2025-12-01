@@ -1,0 +1,286 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Purple Internship Chatbot Side Layout</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 65% 30%, #d8b3ff 0%, #4f0edb 100%);
+            color: #ffffff;
+        }
+
+        .layout-wrapper {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDEBAR – same style as other pages */
+        .sidebar {
+            width: 240px;
+            padding: 2rem 1.5rem;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+        .sidebar h3 {
+            font-weight: 700;
+            margin-bottom: .25rem;
+        }
+        .sidebar .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .sidebar .nav {
+            margin-top: 2rem;
+        }
+        .sidebar .nav-link {
+            color: #f9f5ff;
+            margin-bottom: 0.6rem;
+            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            font-weight: 500;
+            background: transparent;
+            text-decoration: none;
+            display: block;
+            transition: all 0.18s ease;
+        }
+        .sidebar .nav-link.active,
+        .sidebar .nav-link:hover {
+            background: rgba(244, 114, 182, 0.95);
+            color: #1e1035;
+            font-weight: 600;
+        }
+
+        /* MAIN CHAT AREA */
+        .main-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #main-layout {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            height: 100vh;
+            width: 100%;
+        }
+        #chatbox-nav {
+            width: 410px;
+            min-width: 320px;
+            max-width: 420px;
+            background: rgba(255,255,255,0.96);
+            display: flex;
+            flex-direction: column;
+            border-top-right-radius: 50px;
+            box-shadow: 0 11px 42px #784ab744;
+            margin: 32px 0 32px 32px;
+        }
+        #chat-header {
+            background:linear-gradient(90deg,#dbaaff,#4f0edb 90%);
+            color:#fff;
+            padding:22px 8px;
+            text-align:left;
+            font-size:24px;
+            font-weight:550;
+            letter-spacing:1px;
+            border-bottom-right-radius:38px 34px;
+            box-shadow:0 3px 24px #4627aa20;
+        }
+        #chatlog {
+            padding:16px;
+            height:370px;
+            overflow-y:auto;
+            background:rgba(120,73,183,0.08);
+            flex:1;
+        }
+        .bubble {
+            max-width: 80%;
+            padding: 13px 18px;
+            margin: 8px 0;
+            border-radius: 16px 23px 23px 12px/14px 21px 21px 11px;
+            background: #f4ebf9;
+            box-shadow: 0 3px 17px #784ab736;
+            font-size: 15px;
+            animation: pop-in 0.32s cubic-bezier(.79,.11,.06,.93);
+            word-break: break-word;
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.81) translateY(18px); opacity:0.2;}
+            100% { transform: scale(1) translateY(0); opacity:1;}
+        }
+        .bot {
+            background:linear-gradient(97deg,#d1b3ff 0%,#8f6fff 100%);
+            color:#442eaa;
+            margin-right:auto;
+        }
+        .user {
+            background:#fff;
+            color:#7302b6;
+            margin-left:auto;
+            border:1.5px solid #bc8fff;
+        }
+        #input-row {
+            display: flex;
+            padding: 13px 0;
+            background: #f7ecff;
+        }
+        #userInput {
+            flex:1;
+            padding:12px;
+            border-radius:8px;
+            border:none;
+            outline: none;
+            font-size:16px;
+            background:#f5edff;
+        }
+        #sendBtn {
+            border:none;
+            background:linear-gradient(90deg,#dbaaff,#7302b6 90%);
+            color:#fff;
+            border-radius:8px;
+            margin-left:10px;
+            font-size:16px;
+            padding: 0 26px;
+            cursor:pointer;
+            font-family:inherit;
+            box-shadow:0 1px 5px #784ab744;
+            transition: background 0.2s;
+        }
+        #sendBtn:hover { background:linear-gradient(90deg,#a34dee,#9b32fc); }
+
+        #side-image {
+            flex:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background: radial-gradient(circle at 80% 65%, #d9aaff 0%, #4f0edb 80%);
+            background-image: url("{% static 'robot-bg.jpg' %}");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+
+        @media (max-width: 991.98px) {
+            .layout-wrapper { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                min-height: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.15);
+            }
+            .main-area {
+                height: auto;
+            }
+            #main-layout {
+                flex-direction: column;
+                height: auto;
+            }
+            #chatbox-nav {
+                margin: 24px auto;
+            }
+            #side-image {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="layout-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <h3>EduCareer</h3>
+        <div class="subtitle">Career Platform</div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'internship_profile' %}">Internship Profiling</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'student_profile' %}">Student Profiling</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'skill_gap' %}">Skill Gap Analysis</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'chatbot_ui' %}">AI Chatbot</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main chat area -->
+    <div class="main-area">
+        <div id="main-layout">
+            <div id="chatbox-nav">
+                <div id="chat-header">🤖 Internship Bot Assistant</div>
+                <div id="chatlog"></div>
+                <div id="input-row">
+                    <input type="text" id="userInput" placeholder="Type your message...">
+                    <button id="sendBtn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+            <div id="side-image"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chatlog = document.getElementById('chatlog');
+    const userInput = document.getElementById('userInput');
+
+    userInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") sendMessage();
+    });
+
+    function addBubble(message, who){
+        const bubble = document.createElement('div');
+        bubble.className = who + " bubble";
+        bubble.innerText = message;
+        chatlog.appendChild(bubble);
+        chatlog.scrollTop = chatlog.scrollHeight;
+    }
+
+    function sendMessage() {
+        const msg = userInput.value.trim();
+        if (!msg) return;
+
+        addBubble(msg, "user");
+        userInput.value = "";
+        addBubble("...", "bot");
+
+        fetch("{% url 'chatbot_api' %}", {
+            method: "POST",
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: msg})
+        })
+        .then(response => response.json())
+        .then(data => {
+            const bots = chatlog.querySelectorAll('.bot.bubble');
+            if (bots.length) {
+                bots[bots.length-1].innerText = data.reply;
+            }
+        })
+        .catch(() => {
+            const bots = chatlog.querySelectorAll('.bot.bubble');
+            if (bots.length) {
+                bots[bots.length-1].innerText = "Sorry, something went wrong.";
+            }
+        });
+    }
+
+    setTimeout(() => addBubble("Hi! 🤖 I’m your AI internship assistant.", "bot"), 400);
+    setTimeout(() => addBubble("Ask me about internships, your skills, or suggestions!", "bot"), 1100);
+</script>
+</body>
+</html>

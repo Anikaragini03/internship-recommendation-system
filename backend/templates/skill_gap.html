@@ -1,0 +1,265 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skill Gap Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #f9a8ff, #a855f7 35%, #7c3aed 70%, #4c1d95 100%);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #ffffff;
+        }
+
+        .layout-wrapper {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar same style as internship page */
+        .sidebar {
+            width: 240px;
+            padding: 2rem 1.5rem;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        .sidebar h3 {
+            font-weight: 700;
+            margin-bottom: .25rem;
+        }
+
+        .sidebar .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .sidebar .nav {
+            margin-top: 2rem;
+        }
+
+        .sidebar .nav-link {
+            color: #f9f5ff;
+            margin-bottom: 0.6rem;
+            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            font-weight: 500;
+            background: transparent;
+            transition: all 0.18s ease;
+        }
+
+        .sidebar .nav-link.active,
+        .sidebar .nav-link:hover {
+            background: rgba(244, 114, 182, 0.95);
+            color: #1e1035;
+            font-weight: 600;
+        }
+
+        /* Main area */
+        .main-area {
+            flex: 1;
+            padding: 2.4rem 2.6rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .card-main {
+            background: #faf5ff;
+            border-radius: 26px;
+            padding: 26px 30px 26px 30px;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.3);
+            max-width: 720px;
+            width: 100%;
+            color: #111827;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .icon-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle,#f9fafb,#c4b5fd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4c1d95;
+            font-size: 1.5rem;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(90deg,#7c3aed,#4f46e5);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding-inline: 28px;
+            border-radius: 999px;
+        }
+
+        .btn-gradient:hover {
+            filter: brightness(1.05);
+        }
+
+        .select-custom {
+            border-radius: 12px;
+            border-color: #c4b5fd;
+        }
+
+        .select-custom:focus {
+            box-shadow: 0 0 0 0.15rem rgba(129,140,248,0.6);
+            border-color: #6366f1;
+        }
+
+        .badge-skill {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 0.85rem;
+            margin: 0 0.25rem 0.25rem 0;
+        }
+
+        .empty-text {
+            color: #4b5563;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .layout-wrapper { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                min-height: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.15);
+            }
+            .main-area {
+                padding: 1.5rem 1.25rem 2rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <h3>EduCareer</h3>
+        <div class="subtitle">Career Platform</div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'internship_profile' %}">Internship Profiling</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'student_profile' %}">Student Profiling</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'skill_gap' %}">Skill Gap Analysis</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'chatbot_ui' %}">AI Chatbot</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main-area">
+        <div class="card-main">
+            <div class="title-row">
+                <div class="icon-circle">🎯</div>
+                <div>
+                    <h3 style="margin:0; color:#4c1d95; font-weight:700;">Skill Gap Analysis</h3>
+                    <div style="font-size:0.9rem; color:#6b21a8;">
+                        Select an internship to see which required skills you still need to learn.
+                    </div>
+                </div>
+            </div>
+
+            <form method="get" class="d-flex align-items-center gap-3 mt-3 mb-3">
+                <select name="internship_id" class="form-select select-custom" style="max-width:320px;">
+                    <option value="">-- Select Internship --</option>
+                    {% for internship in internships %}
+                        <option value="{{ internship.id }}"
+                                {% if selected_internship and internship.id == selected_internship.id %}selected{% endif %}>
+                            {{ internship.title }} – {{ internship.company }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-gradient">Show Skill Gap</button>
+            </form>
+
+            {% if selected_internship %}
+                <hr>
+                <h5 style="color:#4c1d95; font-weight:600; margin-top:10px;">
+                    Internship: {{ selected_internship.title }} at {{ selected_internship.company }}
+                </h5>
+
+                <p class="mt-2 mb-1" style="font-size:0.9rem; color:#4b5563;">
+                    Required skills for this internship:
+                </p>
+                <p>
+                    {% for skill in selected_internship.required_skills.all %}
+                        <span class="badge-skill">{{ skill.name }}</span>
+                    {% empty %}
+                        <span class="empty-text">No skills specified for this internship.</span>
+                    {% endfor %}
+                </p>
+
+                <p class="mt-3 mb-1" style="font-size:0.9rem; color:#4b5563;">
+                    Your skills from Student Profile:
+                </p>
+                {% if student_skills %}
+                    <p>
+                        {% for s in student_skills %}
+                            <span class="badge-skill">{{ s }}</span>
+                        {% endfor %}
+                    </p>
+                {% else %}
+                    <p class="empty-text">
+                        You have not added any skills in your Student Profile yet. Go to “Student Profile” and add them as a comma-separated list.
+                    </p>
+                {% endif %}
+
+                <p class="mt-3 mb-1" style="font-size:0.9rem; color:#4b5563;">
+                    Your missing skills (skill gap):
+                </p>
+                {% if missing_skills %}
+                    <p>
+                        {% for s in missing_skills %}
+                            <span class="badge-skill" style="background:#fee2e2; color:#b91c1c;">{{ s }}</span>
+                        {% endfor %}
+                    </p>
+                {% else %}
+                    <p class="empty-text">
+                        Great! Based on the skills in your profile, no missing skills were detected for this internship.
+                    </p>
+                {% endif %}
+            {% else %}
+                <p class="empty-text mt-3">
+                    Choose an internship above and click “Show Skill Gap” to see which skills you are missing.
+                </p>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

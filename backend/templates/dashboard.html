@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(120deg,#a855f7,#6366f1);
+        }
+        .sidebar {
+            max-width: 280px;
+            background: rgba(255,255,255,0.14);
+            padding: 24px 20px;
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            min-height: 100vh;
+        }
+        .nav-link-custom {
+            display: block;
+            padding: 0.55rem 0.9rem;
+            border-radius: 18px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+        .nav-link-custom.active {
+            background: #a855f7;
+            font-weight: 600;
+        }
+        .nav-link-custom:hover {
+            background: rgba(255,255,255,0.18);
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-3 sidebar">
+            <h2 style="color:white; font-weight:800; letter-spacing:0.03em; line-height:1.2;">
+                Student<br>Portal
+            </h2>
+
+            <!-- Simple dynamic user info (no Alex Johnson hard‑coding) -->
+            <div style="margin-top:26px; padding:18px; border-radius:22px; background: rgba(255,255,255,0.16); display:flex; align-items:center; gap:14px;">
+                <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#8b5cf6,#a855f7); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:1.1rem;">
+                    {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}{{ request.user.last_name|slice:":1"|upper }}
+                </div>
+                <div>
+                    <div style="color:#f9fafb; font-weight:600; font-size:0.97rem;">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </div>
+                    <div style="color:#e5e7eb; font-size:0.8rem;">
+                        Welcome to your dashboard
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar navigation -->
+            <div style="margin-top:26px;">
+                <a href="{% url 'chatbot_ui' %}" class="nav-link-custom active">Chatbot</a>
+                <a href="{% url 'skill_gap' %}" class="nav-link-custom">Skill Gap Analysis</a>
+                <a href="{% url 'internship_profile' %}" class="nav-link-custom">Internship Profile</a>
+                <a href="{% url 'student_profile' %}" class="nav-link-custom">Student Profile</a>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="col-md-9 col-lg-9" style="padding:32px 40px;">
+            <h3 style="color:#ede9fe; font-weight:700; margin-bottom:18px;"></h3>
+
+            <!-- Chatbot welcome card -->
+            <div style="background:#f9f5ff; border-radius:24px; padding:22px 26px; max-width:920px; box-shadow:0 14px 40px rgba(15,23,42,0.18);">
+                <h5 style="color:#4c1d95; font-weight:700; margin-bottom:6px;">
+                    Welcome to the AI Academic Assistant ⚡
+                </h5>
+                <p style="color:#6b21a8; font-size:0.92rem; margin-bottom:18px;">
+                    You are now logged in to the Internship Recommendation Portal. This assistant helps you with
+                    internships, skills to learn next, suitable courses, and general academic or career questions.
+                </p>
+                <div style="background:#ede9fe; border-radius:18px; padding:14px 16px; color:#4c1d95; font-size:0.95rem;">
+                    Hello {{ request.user.first_name|default:request.user.username }} 👋&nbsp;
+                    welcome to your personalized student space! Type your question in the chatbot to get guidance on
+                    which internships fit your profile, how to close skill gaps, or what to focus on this semester.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
